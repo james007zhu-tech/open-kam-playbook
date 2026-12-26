@@ -1,0 +1,53 @@
+# Gold Sheet — Account Portfolio, Renewal Triggers & Payment Calendar
+
+account_name: "Acme Manufacturing"
+account_tier: "Key Account (LAMP Level 3 -> Targeting Level 4)"
+account_owner: "Account Owner (KAM)"
+annual_addressable_spend: 400000
+current_annual_share: 180000
+target_annual_share: 280000
+currency: "USD"
+last_reviewed: "2026-12-26"
+
+legal_entities:
+  - entity_name: "Acme Manufacturing Corp."
+    po_prefix: "ACM-PO-"
+    standard_payment_terms: "Net 30 from invoice date"
+    accepted_pod_document: "Stamped Delivery Note + Signed Acceptance Certificate"
+    invoice_cutoff_day: 25
+    payment_batch_days: [10, 25]
+
+account_calendar:
+  receiving_blackout_dates: ["2026-12-30", "2026-12-31"]
+  planned_plant_shutdowns: ["2027-01-15 to 2027-01-18", "2027-04-12 to 2027-04-16"]
+  year_end_last_invoice_date: "2026-12-24"
+  year_end_last_payment_run: "2026-12-29"
+
+expiring_agreements:
+  - document_name: "Annual MRO Standard Price List"
+    expiry_date: "2027-01-31"
+    renewal_triggers:
+      t_minus_30: "2027-01-01" # Launch renewal workflow
+      t_minus_14: "2027-01-17"
+      t_minus_7: "2027-01-24"
+    status: "Prep Started"
+
+open_ar_and_uninvoiced:
+  - po_number: "ACM-PO-2026-0812"
+    legal_entity: "Acme Manufacturing Corp."
+    amount: 14200
+    status: "Invoiced"
+    term_start_date: "2026-11-30"
+    confirmed_payment_date: "2026-12-29"
+    pre_reminder_date: "2026-12-15" # T - AR_PRE_REMINDER_DAYS (14d)
+    overdue: false
+
+lamp_3_to_4_downtime_ledger:
+  - asset_model: "Series-X 110kW Variable Speed Drive"
+    repeat_repair_count_12m: 2
+    downtime_cost_per_hour: 4500
+    hot_spare_available: false
+    installed_base_same_model: 14
+    wait_days_last_incident: 6
+    next_shutdown_window: "2027-01-15"
+    eb_upgrade_ready: false # Book EB once 3 quantified cases are collected

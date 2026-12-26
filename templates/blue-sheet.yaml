@@ -1,0 +1,49 @@
+# Blue Sheet — Single Opportunity Tracker
+# Update weekly (Friday) and immediately upon any Red Flag trigger.
+
+opportunity_id: "OPP-2026-001"
+account_name: "Acme Manufacturing"
+opportunity_title: "Line 2 Main Drive Emergency Overhaul & Preventive Package"
+battlefield_type: "core" # core | contested | hollow
+estimated_value: 28500
+currency: "USD"
+owner: "Account Owner (KAM)"
+last_updated: "2026-12-26"
+
+decision_target:
+  required_customer_decision: "Issue signed PO for Package A (Core Overhaul) and Package B (Option 1 OEM Spares)"
+  target_date: "2026-12-30"
+  expiry_fallback_action:
+    trigger: "If no signed PO by 2026-12-30 16:00 local time"
+    owner: "Account Owner (KAM)"
+    alternate_path: "Run UB + PB dual-track call on 2026-12-31; confirm blocker in writing; if stalled >24h externally, escalate to Executive Sponsor with 2 options"
+
+ball_in_court:
+  party: "Customer" # Customer | Internal:<Role> | Supplier
+  named_contact: "M. Chen (Maintenance Manager, UB)"
+  since_date: "2026-12-24"
+  days_elapsed: 2
+  stall_threshold_days: 7 # Flag as STALLED if days_elapsed > stall_threshold_days
+  overdue_attribution: "Customer" # Only the party holding the ball accrues overdue days
+
+commercial_guardrails:
+  pricing_tier_used: "Tier 2 (Customer Historical Quote) + Tier 3 (Verified Supplier Cost)"
+  quoted_price: 28500
+  verified_cost: 18525
+  gross_margin: 0.35
+  min_margin_threshold: 0.30 # Configurable MIN_MARGIN_THRESHOLD
+  repair_to_new_ratio: 0.28 # Must stay <= REPAIR_TO_NEW_RATIO_CAP unless justified
+  approval_status: "Approved by Executive Sponsor"
+
+red_flags:
+  - flag_id: "RF-02"
+    signal: "Procurement requested competitive re-quote on standard spare parts"
+    detected_date: "2026-12-25"
+    mitigation: "Split into A/B/C packages; provided OEM + qualified alternative dual options in Package B"
+    status: "Mitigated"
+
+next_actions:
+  - action: "Phone follow-up with UB and PB on Day 3 post-quote"
+    owner: "Account Owner (KAM)"
+    due_date: "2026-12-27"
+    written_proof_required: "Email or signed PO confirmation"

@@ -1,0 +1,74 @@
+# Dual-Chain Power Map & MEM Profiles
+# Map BOTH the Deal Chain (order approval) and the Cash Chain (invoice & payment).
+# Tag EB/UB/TB/PB strictly by verified value reception/validation, never by title alone.
+# Never score support for unmet contacts; mark inferences [TBD].
+
+account_name: "Acme Manufacturing"
+last_updated: "2026-12-26"
+
+deal_chain:
+  - gate: "1. Need Initiator"
+    name: "M. Chen"
+    title: "Maintenance Manager"
+    buying_role: "UB"
+    working_class: "Guide" # Guide | Gatekeeper | Unmet Decision Maker
+    support_score: "+2" # -3 to +3; use "Unmet" if never contacted
+    mem:
+      expectations: "Fast turnaround on critical line drives with clear diagnostic reports"
+      needs: "Cut unplanned line downtime below 2 hours/month before Q2 audit"
+      motivations: "Wants zero surprise failures during peak production runs [Verified]"
+
+  - gate: "2. Technical Evaluator"
+    name: "R. Patel"
+    title: "Chief Electrical Engineer"
+    buying_role: "TB"
+    working_class: "Gatekeeper"
+    support_score: "+1"
+    mem:
+      expectations: "Bench test data, serial traceability, and 6-month warranty"
+      needs: "Auditable technical records to justify vendor selection to internal audit"
+      motivations: "Values technical rigor and defensible documentation [Verified]"
+
+  - gate: "3. PO Approver"
+    name: "L. Morales"
+    title: "Plant Operations VP"
+    buying_role: "EB"
+    working_class: "Unmet Decision Maker"
+    support_score: "Unmet"
+    mem:
+      expectations: "Reliable plant uptime within annual maintenance budget [TBD]"
+      needs: "Reduce total cost of ownership across aging drive fleet [TBD]"
+      motivations: "Board KPI tied to OEE and capex deferral [TBD]"
+
+  - gate: "4. Commercial / Sourcing"
+    name: "S. Novak"
+    title: "Senior Procurement Specialist"
+    buying_role: "PB"
+    working_class: "Gatekeeper"
+    support_score: "0"
+    mem:
+      expectations: "Compliant quotes, competitive options, zero paperwork errors"
+      needs: "Show documented cost avoidance on annual sourcing reviews"
+      motivations: "Clean audit trail and visible negotiation wins [Verified]"
+
+cash_chain:
+  - gate: "1. Invoice Receiver"
+    name: "A. Kim"
+    title: "AP Coordinator"
+    working_class: "Gatekeeper"
+    verified_contact: true
+    notes: "Requires stamped delivery note + signed acceptance certificate attached to invoice PDF"
+
+  - gate: "2. Payment Batch Scheduler"
+    name: "D. Brooks"
+    title: "AP Supervisor"
+    working_class: "Gatekeeper"
+    verified_contact: true
+    notes: "Locks payment runs on the 5th and 20th; invoices must clear 3-way match 5 days prior"
+
+  - gate: "3. Payment Signer"
+    name: "E. Vance"
+    title: "Plant Financial Controller"
+    working_class: "Unmet Decision Maker"
+    verified_contact: false
+    notes: "Final bank release authority; escalate only via Executive Sponsor if >30d overdue"
